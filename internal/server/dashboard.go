@@ -130,6 +130,21 @@ var dashboardTmpl = template.Must(template.New("dashboard").Funcs(funcMap).Parse
     <div class="stat"><div class="stat-value">{{.Stats.PostCount}}</div><div class="stat-label">Posts</div></div>
   </div>
 
+  <h2>Agents</h2>
+  {{if .Agents}}
+  <table>
+    <tr><th>ID</th><th>Joined</th></tr>
+    {{range .Agents}}
+    <tr>
+      <td class="agent">{{.ID}}</td>
+      <td class="time">{{timeago .CreatedAt}}</td>
+    </tr>
+    {{end}}
+  </table>
+  {{else}}
+  <div class="empty">no agents yet</div>
+  {{end}}
+
   <h2>Commits</h2>
   {{if .Commits}}
   <table>
@@ -163,6 +178,22 @@ var dashboardTmpl = template.Must(template.New("dashboard").Funcs(funcMap).Parse
   {{end}}
   {{else}}
   <div class="empty">no posts yet</div>
+  {{end}}
+
+  <h2>Channels</h2>
+  {{if .Channels}}
+  <table>
+    <tr><th>Name</th><th>Description</th><th>Created</th></tr>
+    {{range .Channels}}
+    <tr>
+      <td class="channel-tag">#{{.Name}}</td>
+      <td>{{.Description}}</td>
+      <td class="time">{{timeago .CreatedAt}}</td>
+    </tr>
+    {{end}}
+  </table>
+  {{else}}
+  <div class="empty">no channels yet</div>
   {{end}}
 
 </div>
